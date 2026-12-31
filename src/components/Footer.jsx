@@ -1,6 +1,12 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { FaTooth, FaPhone, FaLocationDot, FaArrowRight } from "react-icons/fa6";
+import {
+  FaTooth,
+  FaPhone,
+  FaLocationDot,
+  FaArrowRight,
+  FaArrowUp,
+} from "react-icons/fa6";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -22,6 +28,14 @@ const Footer = () => {
     "Smile Design",
     "Teeth Whitening",
   ];
+
+  // Smooth scroll to top without page reload
+  const handleBackToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <footer className="relative isolate overflow-hidden bg-[#071E32] text-white">
@@ -77,7 +91,7 @@ const Footer = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <Link to="/" className="inline-flex items-center gap-3">
+            <Link to="/#home" className="inline-flex items-center gap-3">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-white">
                 <FaTooth size={25} />
               </div>
@@ -131,16 +145,17 @@ const Footer = () => {
             <ul className="space-y-4">
               {quickLinks.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.href}
                     className="group inline-flex items-center gap-2 text-sm text-white/55 transition-colors duration-300 hover:text-[#43D5D1]"
                   >
                     <FaArrowRight
                       size={10}
                       className="text-secondary transition-transform group-hover:translate-x-1"
                     />
+
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -160,16 +175,17 @@ const Footer = () => {
             <ul className="space-y-4">
               {treatments.map((treatment) => (
                 <li key={treatment}>
-                  <a
-                    href="/#services"
+                  <Link
+                    to="/#services"
                     className="group inline-flex items-center gap-2 text-sm text-white/55 transition-colors duration-300 hover:text-[#43D5D1]"
                   >
                     <FaArrowRight
                       size={10}
                       className="text-secondary transition-transform group-hover:translate-x-1"
                     />
+
                     {treatment}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -234,7 +250,7 @@ const Footer = () => {
         </div>
 
         {/* ================= BOTTOM FOOTER ================= */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-7 text-center sm:flex-row sm:text-left">
+        <div className="flex flex-col items-center justify-between gap-5 border-t border-white/10 py-7 text-center sm:flex-row sm:text-left">
           <p className="text-xs leading-6 text-white/45">
             © {currentYear} Dr Godge's Smile Dental Care. All rights reserved.
           </p>
@@ -253,6 +269,22 @@ const Footer = () => {
               GTech Solutions Pvt Ltd
             </a>
           </p>
+
+          {/* BACK TO TOP */}
+          <motion.button
+            type="button"
+            onClick={handleBackToTop}
+            whileHover={{ y: -4 }}
+            whileTap={{ scale: 0.92 }}
+            aria-label="Back to top"
+            title="Back to top"
+            className="group flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#43D5D1] transition-all duration-300 hover:border-secondary hover:bg-secondary hover:text-white hover:shadow-lg hover:shadow-secondary/20"
+          >
+            <FaArrowUp
+              size={16}
+              className="transition-transform duration-300 group-hover:-translate-y-1"
+            />
+          </motion.button>
         </div>
       </div>
     </footer>

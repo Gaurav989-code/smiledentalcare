@@ -8,18 +8,24 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
 import Preloader from "./components/Preloader";
+import ScrollToTop from "./components/ScrollToTop";
 
 import Home from "./pages/Home";
+
 // Lazy-loaded pages
 const Appointment = lazy(() => import("./pages/Appointment"));
 const TreatmentDetails = lazy(() => import("./pages/TreatmentDetails"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 function App() {
-  const [showPreloader, setShowPreloader] = useState(true);
+  // Preloader only on the first visit in this browser session
+  const [showPreloader, setShowPreloader] = useState(() => {
+    return sessionStorage.getItem("smile-preloader-shown") !== "true";
+  });
 
   // Preloader completion
   const handlePreloaderComplete = useCallback(() => {
+    sessionStorage.setItem("smile-preloader-shown", "true");
     setShowPreloader(false);
   }, []);
 
@@ -49,12 +55,16 @@ function App() {
 
   return (
     <>
+      {/* Reset scroll position on route changes */}
+      <ScrollToTop />
+
       <Navbar />
 
       <main>
         <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Home />} />
+
             <Route path="/appointment" element={<Appointment />} />
 
             <Route path="/treatments/:slug" element={<TreatmentDetails />} />
@@ -67,8 +77,8 @@ function App() {
       <Footer />
       <WhatsAppButton />
 
-      {/* Premium Preloader */}
-      <AnimatePresence>
+      {/* Premium Preloader - first visit only */}
+      <AnimatePresence mode="wait">
         {showPreloader && <Preloader onComplete={handlePreloaderComplete} />}
       </AnimatePresence>
     </>
